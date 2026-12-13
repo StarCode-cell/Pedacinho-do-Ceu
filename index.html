@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedacinho do Céu · Confeitaria Artesanal</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍰</text></svg>">
+
+  <meta name="description" content="Cardápio oficial do Pedacinho do Céu - Confeitaria Artesanal por Aline Ferreira." />
+  
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffaf7;
+      color: #71392b;
+    }
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+    .script {
+      font-family: 'Dancing Script', cursive;
+    }
+    .menu-card {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #ead8d0;
+      border-radius: 1.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(113, 57, 43, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .menu-card:hover {
+      box-shadow: 0 14px 35px rgba(113, 57, 43, 0.08);
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #df5b87;
+    }
+    .pill-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .pill-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .soft-grid {
+      background-image: radial-gradient(#e85e88 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#fbdde7] selection:text-[#71392b]">
+
+  <!-- CABEÇALHO COM ABAS DE NAVEGAÇÃO -->
+  <header class="sticky top-0 z-40 border-b border-[#ead8d0]/80 bg-[#fffaf7]/90 backdrop-blur-xl">
+    <div class="mx-auto flex h-[4.7rem] max-w-7xl items-center justify-between px-4 sm:px-5 lg:px-10">
+      
+      <!-- LOGO -->
+      <a href="#" onclick="switchTab('festivo'); return false;" class="flex items-center gap-2.5 sm:gap-3">
+        <span class="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#ed9ab2] bg-[#fbdde7] text-[#6a3425]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path><path d="M7 8v3"></path><path d="M12 8v3"></path><path d="M17 8v3"></path><path d="M7 4h.01"></path><path d="M12 4h.01"></path><path d="M17 4h.01"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute right-1 top-1 fill-[#e85e88] text-[#e85e88]"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+        </span>
+        <span class="leading-none">
+          <span class="script block text-[1.55rem] sm:text-[1.8rem] text-[#71392b]">Pedacinho</span>
+          <span class="serif -mt-1 block text-[.7rem] sm:text-[.76rem] font-semibold tracking-[.2em] text-[#df5b87]">DO CÉU</span>
+        </span>
+      </a>
+
+      <!-- ALTERNADOR DE ABAS (CARDÁPIO FESTIVO / BOLOS CASEIROS / NATAL) -->
+      <nav class="flex items-center gap-1 rounded-full border border-[#ebd7d0] bg-white/65 p-1 sm:p-1.5 shadow-sm overflow-x-auto max-w-[62vw] sm:max-w-none pill-scroll" aria-label="Menus">
+        <button type="button" id="tabBtnFestivo" onclick="switchTab('festivo')" class="shrink-0 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-all bg-[#71392b] text-[#fffaf7] shadow-sm">
+          Cardápio festivo
+        </button>
+        <button type="button" id="tabBtnCaseiros" onclick="switchTab('caseiros')" class="shrink-0 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-all text-[#71392b]/65 hover:bg-[#f8e7ea] hover:text-[#71392b]">
+          Bolos caseiros
+        </button>
+        <button type="button" id="tabBtnNatal" onclick="switchTab('natal')" class="shrink-0 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-all text-[#71392b]/65 hover:bg-[#f8e7ea] hover:text-[#71392b]">
+          Natal 🎄
+        </button>
+      </nav>
+
+      <!-- BOTÕES DE CONTATO -->
+      <div class="hidden items-center gap-4 md:flex">
+        <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Vim%20pelo%20card%C3%A1pio%20do%20Pedacinho%20do%20C%C3%A9u%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noreferrer" class="flex items-center gap-2 text-sm font-semibold text-[#71392b] transition-colors hover:text-[#df5b87]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+          Fale com a Aline
+        </a>
+        <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Vim%20pelo%20card%C3%A1pio%20do%20Pedacinho%20do%20C%C3%A9u%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noreferrer" class="group flex items-center gap-2 rounded-full bg-[#e85e88] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_18px_rgba(232,94,136,.2)] transition hover:bg-[#d94d78]">
+          Encomendar 
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- CONTEÚDO 1: CARDÁPIO FESTIVO                -->
+  <!-- ========================================== -->
+  <div id="viewFestivo" class="tab-view block">
+    
+    <!-- HERO FESTIVO -->
+    <section class="mx-auto max-w-7xl px-5 pb-10 pt-8 lg:px-10 lg:pb-16 lg:pt-14">
+      <div class="relative overflow-hidden rounded-[2rem] border border-[#e8cdc9] bg-[#f7d9df] px-6 py-12 shadow-[0_16px_45px_rgba(111,54,40,.08)] sm:px-12 lg:px-20 lg:py-16">
+        <div class="absolute -right-20 -top-28 h-80 w-80 rounded-full border-[1.5rem] border-[#fcebee]/70 sm:h-[32rem] sm:w-[32rem]"></div>
+        <div class="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-[#f8c1d1]/60"></div>
+        <div class="absolute right-[15%] top-[22%] h-3 w-3 rounded-full bg-[#e85e88]"></div>
+        <div class="absolute bottom-[22%] right-[32%] h-2 w-2 rounded-full bg-[#71392b]/40"></div>
+        
+        <div class="relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
+          <div>
+            <div class="mb-6 flex items-center gap-3 text-[#71392b]/70">
+              <span class="h-px w-10 bg-[#71392b]/30"></span>
+              <span class="text-xs font-bold uppercase tracking-[.25em]">feito com carinho</span>
+            </div>
+            <h1 class="serif max-w-2xl text-balance text-5xl leading-[.98] text-[#71392b] sm:text-6xl lg:text-[5.4rem]">
+              Um pedacinho de carinho para <span class="text-[#df5b87]">celebrar.</span>
+            </h1>
+            <p class="mt-7 max-w-lg text-base leading-7 text-[#71392b]/72 sm:text-lg">
+              Doces preparados pela Aline Ferreira para fazer do seu momento uma memória bonita — e muito gostosa.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Vim%20pelo%20card%C3%A1pio%20do%20Pedacinho%20do%20C%C3%A9u%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noreferrer" class="group inline-flex items-center gap-2 rounded-full bg-[#71392b] px-5 py-3.5 text-sm font-bold text-[#fffaf7] shadow-[0_12px_22px_rgba(113,57,43,.18)] transition hover:bg-[#5f2e22]">
+                Pedir pelo WhatsApp 
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+              <a href="#menu-festivo" class="inline-flex items-center gap-2 rounded-full border border-[#71392b]/25 bg-white/45 px-5 py-3.5 text-sm font-bold text-[#71392b] transition hover:bg-white/75">
+                Ver o menu 
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-[20rem] lg:mr-3 lg:max-w-[25rem]">
+            <div class="soft-grid relative aspect-square rounded-full border border-[#71392b]/25 bg-[#fffaf7]/55 p-5 shadow-[0_18px_35px_rgba(113,57,43,.08)]">
+              <div class="flex h-full w-full flex-col items-center justify-center rounded-full border border-[#e85e88]/55 bg-[#fffaf7]/70 text-center">
+                <span class="script text-5xl text-[#71392b]">Pedacinho</span>
+                <span class="serif -mt-2 text-4xl font-bold text-[#df5b87]">do Céu</span>
+                <span class="mt-4 flex items-center gap-2 text-[.63rem] font-bold uppercase tracking-[.2em] text-[#71392b]/65">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path><path d="M7 8v3"></path><path d="M12 8v3"></path><path d="M17 8v3"></path><path d="M7 4h.01"></path><path d="M12 4h.01"></path><path d="M17 4h.01"></path></svg> 
+                  confeitaria artesanal
+                </span>
+              </div>
+              <div class="absolute -right-2 top-12 flex h-12 w-12 -rotate-12 items-center justify-center rounded-full bg-[#e85e88] text-white shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+              </div>
+              <div class="absolute -bottom-2 left-8 flex h-11 w-11 rotate-12 items-center justify-center rounded-full bg-[#f6b5c8] text-[#71392b] shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO PÍLULAS FESTIVO -->
+    <div class="pill-scroll sticky top-[4.7rem] z-30 mx-auto flex max-w-7xl gap-2 overflow-x-auto bg-[#fffaf7]/90 px-5 py-3 backdrop-blur-xl lg:px-10">
+      <a href="#bolos" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Bolos</a>
+      <a href="#gelados" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Bolos gelados</a>
+      <a href="#docinhos" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Docinhos</a>
+      <a href="#finos" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Doces finos</a>
+      <a href="#especiais" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Especiais</a>
+    </div>
+
+    <!-- MAIN FESTIVO -->
+    <main id="menu-festivo" class="mx-auto max-w-7xl px-5 pb-24 pt-9 lg:px-10 lg:pt-14">
+      <div class="mb-12 max-w-2xl">
+        <p class="eyebrow mb-3">cardápio festivo</p>
+        <h2 class="serif text-4xl leading-tight text-[#71392b] sm:text-5xl">
+          Escolha o detalhe que faz a festa ser <span class="text-[#df5b87]">sua.</span>
+        </h2>
+        <p class="mt-4 text-base leading-7 text-[#71392b]/65">
+          Dos clássicos afetivos aos docinhos de uma mesa inteira: tudo é feito sob encomenda, do jeitinho que a sua comemoração pede.
+        </p>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-2">
+        <!-- 01 BOLOS -->
+        <article id="bolos" class="menu-card p-6 sm:p-8 lg:row-span-2">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">01</span>
+              <div>
+                <h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Bolos</h2>
+                <p class="mt-1 text-xs font-semibold uppercase tracking-[.13em] text-[#71392b]/50">escolha o acabamento</p>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <ul class="grid gap-x-8 gap-y-2.5">
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Abacaxi c/ Coco</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Beijinho</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Brigadeiro c/ Morango</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Brigadeiro Trufado</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Chocolate Branco Trufado</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Creme de Leite Condensado Trufado</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Creme de Leite Condensado c/ Abacaxi, Ameixa, Coco, Morango ou Pêssego</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Doce de Leite c/ Abacaxi, Ameixa ou Coco</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Mousse de Maracujá</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ninho c/ Abacaxi, Ameixa, Morango ou Pêssego</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ovomaltine</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Paçoquinha</span></li>
+          </ul>
+          <div class="mt-8 border-t border-[#ead8d0] pt-6">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[.15em] text-[#71392b]/55">Preços por kilo</p>
+            <div class="grid gap-2 text-sm font-semibold text-[#71392b]">
+              <div class="flex justify-between gap-4"><span>Chantininho</span><span>R$ 70,00</span></div>
+              <div class="flex justify-between gap-4"><span>ButterCream e chantinagem</span><span>R$ 85,00</span></div>
+              <div class="flex justify-between gap-4"><span>Pasta Americana</span><span>R$ 95,00</span></div>
+            </div>
+            <p class="mt-4 inline-flex rounded-full bg-[#f8e7ea] px-3 py-1.5 text-xs font-bold text-[#df5b87]">Topo à parte.</p>
+          </div>
+        </article>
+
+        <!-- 02 BOLOS GELADOS -->
+        <article id="gelados" class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">02</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Bolos Gelados</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <ul class="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Abacaxi c/ Coco</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Beijinho</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Brigadeiro c/ Morango</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Brigadeiro Trufado</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Chocolate Branco Trufado</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Creme Leite Cond. Trufado</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Doce de Leite Frutas</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Mousse de Maracujá</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ninho Frutas</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ovomaltine / Paçoquinha</span></li>
+          </ul>
+          <div class="mt-7 grid gap-2 border-t border-[#ead8d0] pt-5 text-sm font-semibold text-[#71392b]">
+            <p>Unidade na Embalagem Tradicional <strong class="float-right">R$ 8,50</strong></p>
+            <p>Embalagem Personalizada <strong class="float-right">A combinar</strong></p>
+            <p class="mt-2 text-xs uppercase tracking-[.12em] text-[#df5b87]">Pedido Mínimo de 20 Unidades</p>
+          </div>
+        </article>
+
+        <!-- 03 BEM-CASADOS -->
+        <article id="bem-casados" class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">03</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Bem-casados</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <ul class="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Bem-Casado</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Beijinho</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Brigadeiro</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Doce de Leite</span></li>
+          </ul>
+          <div class="mt-7 grid gap-2 border-t border-[#ead8d0] pt-5 text-sm font-semibold text-[#71392b]">
+            <p>Unidade na Embalagem Tradicional <strong class="float-right">R$ 6,50</strong></p>
+            <p>Embalagem Personalizada <strong class="float-right">A combinar</strong></p>
+            <p class="mt-2 text-xs uppercase tracking-[.12em] text-[#df5b87]">Pedido Mínimo de 20 Unidades</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- FRASE DECORATIVA -->
+      <div class="my-8 flex items-center justify-center text-center">
+        <p class="script text-3xl text-[#df5b87]">para adoçar cada detalhe</p>
+      </div>
+
+      <!-- 04 SUSPIROS E 05 CUPCAKES -->
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- 04 SUSPIROS -->
+        <article class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">04</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Suspiros</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <div class="grid gap-3 text-sm leading-6 text-[#71392b]/80">
+            <p>Por kilo <strong class="float-right text-[#71392b]">R$ 70,00</strong></p>
+            <p>Embalagem plástica c/ lacinho <strong class="float-right text-[#71392b]">R$ 5,00 unid</strong></p>
+            <p>Pirulitos <strong class="float-right text-[#71392b]">R$ 5,00 unid</strong></p>
+            <p class="border-t border-[#ead8d0] pt-3 text-xs font-semibold uppercase tracking-[.12em] text-[#df5b87]">qualquer decoração adicional: preço a combinar.</p>
+          </div>
+        </article>
+
+        <!-- 05 CUPCAKE -->
+        <article class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">05</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">CupCake</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <p class="mb-2 text-xs font-bold uppercase tracking-[.14em] text-[#df5b87]">massas</p>
+              <ul class="grid gap-y-1.5 text-sm text-[#71392b]/80">
+                <li>• Baunilha</li>
+                <li>• Cenoura</li>
+                <li>• Chocolate</li>
+                <li>• Ninho</li>
+              </ul>
+            </div>
+            <div>
+              <p class="mb-2 text-xs font-bold uppercase tracking-[.14em] text-[#df5b87]">recheios</p>
+              <ul class="grid gap-y-1.5 text-sm text-[#71392b]/80">
+                <li>• Brigadeiro</li>
+                <li>• Beijinho</li>
+                <li>• Doce de Leite</li>
+                <li>• Ninho</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-[#ead8d0] pt-5 text-sm leading-6 text-[#71392b]/80">
+            <p class="mb-2 font-semibold text-[#71392b]">Coberturas</p>
+            <p>Chantilly <strong>R$ 5,00 unid</strong> · Chantilly c/ Adesivo <strong>R$ 6,00</strong> · Pasta Americana <strong>R$ 12,00</strong></p>
+            <p class="mt-3 text-xs font-semibold uppercase tracking-[.12em] text-[#df5b87]">pedido mínimo 20 unid · qualquer decoração adicional: preço a combinar</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 06 PERSONALIZADOS E 07 BOLO NO PALITO -->
+      <div id="especiais" class="mt-5 grid gap-5 lg:grid-cols-2">
+        <!-- 06 PERSONALIZADOS -->
+        <article class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">06</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Personalizados</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <div class="grid gap-4 text-sm leading-6 text-[#71392b]/80">
+            <p><strong class="block text-[#71392b]">Maçã do Amor banhada no chocolate sem decoração</strong><span>R$ 8,00 unid</span></p>
+            <p><strong class="block text-[#71392b]">Banhada no chocolate c/ decoração de Pasta Americana</strong><span>R$ 13,00 unid</span></p>
+            <p><strong class="block text-[#71392b]">Porta-Retrato decorado na Pasta Americana ou no Papel Arroz</strong><span>R$ 13,00</span></p>
+          </div>
+        </article>
+
+        <!-- 07 BOLO NO PALITO -->
+        <article class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">07</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Bolo no Palito</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <p class="mb-4 text-sm text-[#71392b]/75">Sabores: Baunilha, Cenoura, Chocolate e Ninho</p>
+          <div class="grid gap-2 text-sm font-semibold text-[#71392b]">
+            <p>Unidade <strong class="float-right">R$ 8,50</strong></p>
+            <p>Unidade c/ Pasta Americana <strong class="float-right">R$ 13,50</strong></p>
+          </div>
+          <p class="mt-4 text-xs uppercase tracking-[.13em] text-[#df5b87]">formatos Picolé, Quadrado e Redondo</p>
+          <div class="mt-5 border-t border-[#ead8d0] pt-4 text-sm font-semibold text-[#71392b]">
+            <p>Pirulitos de Chocolate — unidade <strong class="float-right">R$ 9,00</strong></p>
+            <p class="mt-2">Pasta Americana <strong class="float-right">R$ 13,00</strong></p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 08 DOCINHOS E 09 DOCES FINOS -->
+      <div class="mt-5 grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
+        <!-- 08 DOCINHOS (COM A REGRA DE 50 E 50) -->
+        <article id="docinhos" class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">08</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Docinhos</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <ul class="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Beijinho</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Bicho de Pé</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Brigadeiro</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Chocolate Branco</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Churros</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ninho</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ninho c/ Nutella</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Olho de Sogra</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Oreo</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Paçoquinha</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Prestígio</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Sensação</span></li>
+          </ul>
+          <div class="mt-7 border-t border-[#ead8d0] pt-5 text-sm font-semibold text-[#71392b]">
+            <p>50 unidades (1 sabor) <strong class="float-right">R$ 75,00</strong></p>
+            <p class="mt-2">100 unidades (até 2 sabores) <strong class="float-right">R$ 150,00</strong></p>
+            
+            <!-- AVISO DE DIVISÃO DE SABORES -->
+            <div class="mt-4 rounded-xl border border-[#ed9ab2]/60 bg-[#fbdde7]/50 p-3 text-xs leading-5 text-[#71392b]">
+              <strong class="font-bold text-[#df5b87]">Atenção à divisão de sabores:</strong> A divisão é permitida apenas no cento (50 e 50 unidades). <u>Não fracionamos em 25 unidades.</u>
+            </div>
+
+            <p class="mt-3 text-xs font-semibold text-[#df5b87]">aplique personalizado + R$ 1,00 por unidade.</p>
+          </div>
+        </article>
+
+        <!-- 09 DOCES FINOS -->
+        <article id="finos" class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="serif mt-1 text-sm font-bold text-[#e85e88]">09</span>
+              <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Doces Finos &amp; Trufas</h2></div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-[#e85e88]"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          </div>
+          <p class="mb-2 text-xs font-bold uppercase tracking-[.14em] text-[#df5b87]">sabores</p>
+          <ul class="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Beijinho</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Brigadeiro</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Doce de Leite</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Limão</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Maracujá</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ninho</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Oreo</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Ovomaltine</span></li>
+            <li class="flex items-start gap-2 text-[.96rem] leading-6 text-[#71392b]/80"><span class="mt-[.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85e88]"></span><span>Paçoquinha</span></li>
+          </ul>
+          <p class="mb-2 mt-5 text-xs font-bold uppercase tracking-[.14em] text-[#df5b87]">surpresa</p>
+          <p class="text-sm leading-6 text-[#71392b]/75">Abacaxi, Limão, Maracujá, Morango, Uva.</p>
+          <div class="mt-5 border-t border-[#ead8d0] pt-5 text-sm font-semibold text-[#71392b]">
+            <p>20 unidades <strong class="float-right">R$ 90,00</strong></p>
+            <p class="mt-2">50 unidades <strong class="float-right">R$ 225,00</strong></p>
+            <p class="mt-2">100 unidades <strong class="float-right">R$ 400,00</strong></p>
+            <p class="mt-3 text-xs font-semibold text-[#df5b87]">Physalis e Cereja de Cabo à parte.</p>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CONTEÚDO 2: BOLOS CASEIROS                  -->
+  <!-- ========================================== -->
+  <div id="viewCaseiros" class="tab-view hidden">
+    
+    <!-- HERO BOLOS CASEIROS -->
+    <section class="mx-auto max-w-7xl px-5 pb-10 pt-8 lg:px-10 lg:pb-16 lg:pt-14">
+      <div class="relative overflow-hidden rounded-[2rem] border border-[#e8cdc9] bg-[#f7d9df] px-6 py-12 shadow-[0_16px_45px_rgba(111,54,40,.08)] sm:px-12 lg:px-20 lg:py-16">
+        <div class="absolute -right-20 -top-28 h-80 w-80 rounded-full border-[1.5rem] border-[#fcebee]/70 sm:h-[32rem] sm:w-[32rem]"></div>
+        <div class="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-[#f8c1d1]/60"></div>
+        <div class="absolute right-[15%] top-[22%] h-3 w-3 rounded-full bg-[#e85e88]"></div>
+        
+        <div class="relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
+          <div>
+            <div class="mb-6 flex items-center gap-3 text-[#71392b]/70">
+              <span class="h-px w-10 bg-[#71392b]/30"></span>
+              <span class="text-xs font-bold uppercase tracking-[.25em]">feito com carinho</span>
+            </div>
+            <h1 class="serif max-w-2xl text-balance text-5xl leading-[.98] text-[#71392b] sm:text-6xl lg:text-[5.4rem]">
+              Bolos com <span class="text-[#df5b87]">gosto de casa.</span>
+            </h1>
+            <p class="mt-7 max-w-lg text-base leading-7 text-[#71392b]/72 sm:text-lg">
+              Receitas aconchegantes, coberturas generosas e aquele cheirinho de bolo que faz qualquer dia ficar especial.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20pedir%20um%20Bolo%20Caseiro." target="_blank" rel="noreferrer" class="group inline-flex items-center gap-2 rounded-full bg-[#71392b] px-5 py-3.5 text-sm font-bold text-[#fffaf7] shadow-[0_12px_22px_rgba(113,57,43,.18)] transition hover:bg-[#5f2e22]">
+                Pedir pelo WhatsApp 
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+              <a href="#menu-caseiros" class="inline-flex items-center gap-2 rounded-full border border-[#71392b]/25 bg-white/45 px-5 py-3.5 text-sm font-bold text-[#71392b] transition hover:bg-white/75">
+                Ver o menu 
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-[20rem] lg:mr-3 lg:max-w-[25rem]">
+            <div class="soft-grid relative aspect-square rounded-full border border-[#71392b]/25 bg-[#fffaf7]/55 p-5 shadow-[0_18px_35px_rgba(113,57,43,.08)]">
+              <div class="flex h-full w-full flex-col items-center justify-center rounded-full border border-[#e85e88]/55 bg-[#fffaf7]/70 text-center">
+                <span class="script text-5xl text-[#71392b]">Pedacinho</span>
+                <span class="serif -mt-2 text-4xl font-bold text-[#df5b87]">do Céu</span>
+                <span class="mt-4 flex items-center gap-2 text-[.63rem] font-bold uppercase tracking-[.2em] text-[#71392b]/65">
+                  confeitaria artesanal
+                </span>
+              </div>
+              <div class="absolute -right-2 top-12 flex h-12 w-12 -rotate-12 items-center justify-center rounded-full bg-[#e85e88] text-white shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO PÍLULAS CASEIROS -->
+    <div class="pill-scroll sticky top-[4.7rem] z-30 mx-auto flex max-w-7xl gap-2 overflow-x-auto bg-[#fffaf7]/90 px-5 py-3 backdrop-blur-xl lg:px-10">
+      <a href="#tamanhos" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Tamanhos</a>
+      <a href="#massas-caseiras" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Massas</a>
+      <a href="#coberturas-caseiras" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Coberturas</a>
+      <a href="#como-encomendar" class="shrink-0 rounded-full border border-[#e8d4cf] bg-white/70 px-4 py-2 text-sm font-semibold text-[#71392b]/75 transition hover:border-[#e85e88] hover:bg-[#f8e7ea] hover:text-[#71392b]">Como encomendar</a>
+    </div>
+
+    <!-- MAIN BOLOS CASEIROS -->
+    <main id="menu-caseiros" class="mx-auto max-w-7xl px-5 pb-24 pt-9 lg:px-10 lg:pt-14">
+      <div class="mb-12 max-w-2xl">
+        <p class="eyebrow mb-3">cardápio de bolos caseiros</p>
+        <h2 class="serif text-4xl leading-tight text-[#71392b] sm:text-5xl">
+          O conforto de uma receita <span class="text-[#df5b87]">feita para compartilhar.</span>
+        </h2>
+        <p class="mt-4 text-base leading-7 text-[#71392b]/65">
+          Escolha o tamanho, combine a massa e finalize com a cobertura que mais parece com a sua casa.
+        </p>
+      </div>
+
+      <!-- 01 TAMANHOS -->
+      <article id="tamanhos" class="menu-card mb-8 p-6 sm:p-8">
+        <div class="mb-6 flex items-start gap-3">
+          <span class="serif mt-1 text-sm font-bold text-[#e85e88]">01</span>
+          <div>
+            <h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Tamanhos</h2>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[.13em] text-[#71392b]/50">para cada vontade</p>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-[#ead8d0]/80 bg-[#fffaf7]/60 p-5">
+            <span class="serif text-sm font-bold text-[#e85e88]">01</span>
+            <h3 class="mt-2 text-base font-bold text-[#71392b]">Caseirinho</h3>
+            <p class="mt-1 text-lg font-bold text-[#df5b87]">R$ 15,00</p>
+            <p class="mt-1 text-xs text-[#71392b]/65">(A partir de 5 unidades)</p>
+          </div>
+          <div class="rounded-2xl border border-[#ead8d0]/80 bg-[#fffaf7]/60 p-5">
+            <span class="serif text-sm font-bold text-[#e85e88]">02</span>
+            <h3 class="mt-2 text-base font-bold text-[#71392b]">Caseiro Tradicional</h3>
+            <p class="mt-1 text-lg font-bold text-[#df5b87]">R$ 50,00</p>
+            <p class="mt-1 text-xs text-[#71392b]/65">Tamanho clássico para café em família</p>
+          </div>
+          <div class="rounded-2xl border border-[#ead8d0]/80 bg-[#fffaf7]/60 p-5">
+            <span class="serif text-sm font-bold text-[#e85e88]">03</span>
+            <h3 class="mt-2 text-base font-bold text-[#71392b]">Caseiro Brigadeirudo</h3>
+            <p class="mt-1 text-lg font-bold text-[#df5b87]">R$ 70,00</p>
+            <p class="mt-1 text-xs text-[#71392b]/65">Cobertura super generosa de brigadeiro</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 MASSAS E 03 COBERTURAS -->
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- 02 MASSAS -->
+        <article id="massas-caseiras" class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start gap-3">
+            <span class="serif mt-1 text-sm font-bold text-[#e85e88]">02</span>
+            <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Massas</h2></div>
+          </div>
+          <ul class="grid grid-cols-2 gap-x-6 gap-y-3 text-[.96rem] leading-6 text-[#71392b]/80">
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Chocolate</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Baunilha</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Milho</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Ninho</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Churros</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>2 Amores</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Cenoura</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Laranja</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Coco</span></li>
+          </ul>
+        </article>
+
+        <!-- 03 COBERTURAS -->
+        <article id="coberturas-caseiras" class="menu-card p-6 sm:p-8">
+          <div class="mb-6 flex items-start gap-3">
+            <span class="serif mt-1 text-sm font-bold text-[#e85e88]">03</span>
+            <div><h2 class="serif text-3xl text-[#71392b] sm:text-[2.15rem]">Coberturas</h2></div>
+          </div>
+          <ul class="grid grid-cols-2 gap-x-6 gap-y-3 text-[.96rem] leading-6 text-[#71392b]/80">
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Beijinho</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Ninho</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Brigadeiro</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Paçoquinha</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Goiabada</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Mousse de Limão</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Doce de Leite</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Brigadeiro de Maracujá</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Mousse de Maracujá</span></li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#e85e88]"></span><span>Curau</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- BOX ANTES DE PEDIR (COMO ENCOMENDAR) -->
+      <div id="como-encomendar" class="mt-8 overflow-hidden rounded-[2rem] border border-[#5a2418] bg-[#4a1c12] text-white shadow-xl">
+        <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.2fr_.8fr]">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.25em] text-[#ed9ab2]">antes de pedir</p>
+            <h3 class="serif mt-3 text-3xl font-normal leading-snug sm:text-4xl">
+              Um bolo simples. Um carinho enorme.
+            </h3>
+            <div class="mt-6 space-y-3 text-sm text-[#fbdde7]/90">
+              <div class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 shrink-0 text-[#ed9ab2]"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>O pedido só é feito mediante um <strong>pagamento à vista de 50% do valor</strong>, com pelo menos <strong>2 horas de antecedência</strong>.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 shrink-0 text-[#ed9ab2]"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+                <span>Aceitamos transferências, Pix, e cartão de crédito com taxa da maquininha.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur-md">
+            <p class="text-xs font-bold uppercase tracking-[.2em] text-[#fbdde7]">faça sua encomenda</p>
+            <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20pedir%20um%20Bolo%20Caseiro." target="_blank" rel="noreferrer" class="mt-2 block text-2xl font-bold text-white transition hover:text-[#ed9ab2]">
+              (62) 99321-1956 ↗️
+            </a>
+            <div class="mt-4 border-t border-white/15 pt-3 text-xs text-[#fbdde7]/80">
+              <p>Pix: <strong>01256668109</strong></p>
+              <p>Nome: Aline Ferreira</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CONTEÚDO 3: CARDÁPIO DE NATAL               -->
+  <!-- ========================================== -->
+  <div id="viewNatal" class="tab-view hidden">
+    
+    <!-- HERO NATAL -->
+    <section class="mx-auto max-w-7xl px-5 pb-10 pt-8 lg:px-10 lg:pb-16 lg:pt-14">
+      <div class="relative overflow-hidden rounded-[2rem] border border-[#e8cdc9] bg-[#f7d9df] px-6 py-12 shadow-[0_16px_45px_rgba(111,54,40,.08)] sm:px-12 lg:px-20 lg:py-16">
+        <div class="absolute -right-20 -top-28 h-80 w-80 rounded-full border-[1.5rem] border-[#fcebee]/70 sm:h-[32rem] sm:w-[32rem]"></div>
+        <div class="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-[#f8c1d1]/60"></div>
+        <div class="absolute right-[15%] top-[22%] h-3 w-3 rounded-full bg-[#e85e88]"></div>
+        
+        <div class="relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
+          <div>
+            <div class="mb-6 flex items-center gap-3 text-[#71392b]/70">
+              <span class="h-px w-10 bg-[#71392b]/30"></span>
+              <span class="text-xs font-bold uppercase tracking-[.25em]">especial de natal</span>
+            </div>
+            <h1 class="serif max-w-2xl text-balance text-5xl leading-[.98] text-[#71392b] sm:text-6xl lg:text-[5.2rem]">
+              Um Natal mais doce com <span class="text-[#df5b87]">Pedacinho do Céu.</span>
+            </h1>
+            <p class="mt-7 max-w-lg text-base leading-7 text-[#71392b]/72 sm:text-lg">
+              Sobremesas artesanais preparadas pela Aline para adoçar a sua ceia e os momentos em família.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20fazer%20uma%20encomenda%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="group inline-flex items-center gap-2 rounded-full bg-[#71392b] px-5 py-3.5 text-sm font-bold text-[#fffaf7] shadow-[0_12px_22px_rgba(113,57,43,.18)] transition hover:bg-[#5f2e22]">
+                Encomendar para o Natal
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+              <a href="#menu-natal" class="inline-flex items-center gap-2 rounded-full border border-[#71392b]/25 bg-white/45 px-5 py-3.5 text-sm font-bold text-[#71392b] transition hover:bg-white/75">
+                Ver sobremesas
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-[21rem] lg:mr-2 lg:max-w-[25rem]">
+            <div class="relative aspect-square overflow-hidden rounded-[2rem] border-4 border-white/80 bg-[#fffaf7] shadow-[0_18px_35px_rgba(113,57,43,.14)]">
+              <img src="pudim-natal.jpg" alt="Pudim Gourmet com calda de caramelo e decoração de Natal" class="h-full w-full object-cover" />
+              <div class="absolute bottom-3 left-3 right-3 rounded-2xl border border-[#ead8d0] bg-[#fffaf7]/90 px-4 py-3 backdrop-blur-md">
+                <p class="text-[0.68rem] font-bold uppercase tracking-[.18em] text-[#df5b87]">destaque da ceia</p>
+                <p class="serif text-lg font-bold text-[#71392b]">Pudim Gourmet · R$ 60,00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA DE PRAZOS DE NATAL -->
+    <section class="mx-auto max-w-7xl px-5 lg:px-10">
+      <div class="grid gap-4 rounded-[1.75rem] border border-[#ead8d0] bg-white/80 p-6 shadow-sm sm:grid-cols-3 sm:p-7">
+        <div class="flex items-center gap-3.5">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#fbdde7] text-[#df5b87] text-lg">🎄</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-[#df5b87]">Anote com carinho</p>
+            <p class="text-sm font-semibold text-[#71392b]">Para a sua ceia de Natal</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 border-t border-[#ead8d0]/70 pt-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f8e7ea] text-[#71392b] text-lg">📅</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-[#71392b]/55">Encomendas</p>
+            <p class="text-sm text-[#71392b]">Pedidos até <strong>22/12</strong></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 border-t border-[#ead8d0]/70 pt-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f8e7ea] text-[#71392b] text-lg">🕒</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-[#71392b]/55">Retirada</p>
+            <p class="text-sm text-[#71392b]">Dia <strong>24/12</strong>, até <strong>15h</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE NATAL -->
+    <main id="menu-natal" class="mx-auto max-w-7xl px-5 pb-24 pt-12 lg:px-10 lg:pt-14">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow mb-3">cardápio especial de natal</p>
+        <h2 class="serif text-4xl leading-tight text-[#71392b] sm:text-5xl">
+          O doce encontro da <span class="text-[#df5b87]">sua ceia.</span>
+        </h2>
+        <p class="mt-4 text-base leading-7 text-[#71392b]/65">
+          Escolha sua sobremesa favorita e leve um carinho artesanal para compartilhar à mesa.
+        </p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        
+        <!-- 01 PUDIM GOURMET -->
+        <article class="menu-card flex flex-col overflow-hidden">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#f8e7ea]">
+            <img src="pudim-natal.jpg" alt="Pudim Gourmet" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+            <span class="absolute left-3.5 top-3.5 rounded-full bg-[#fffaf7]/90 px-3 py-1 text-xs font-bold text-[#71392b] shadow-sm backdrop-blur-sm">Clássico de Natal</span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <span class="serif text-xs font-bold uppercase tracking-[.18em] text-[#e85e88]">01 · Feito com carinho</span>
+              <h3 class="serif mt-1.5 text-2xl text-[#71392b]">Pudim Gourmet</h3>
+              <p class="mt-2 text-sm leading-6 text-[#71392b]/75">O clássico que não pode faltar na sua ceia. Aproximadamente 1 kg.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-[#ead8d0] pt-4">
+              <strong class="text-xl font-bold text-[#71392b]">R$ 60,00</strong>
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20encomendar%20Pudim%20Gourmet%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#e85e88] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#d94d78]">
+                Encomendar ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 TRAVESSA DE UVA -->
+        <article class="menu-card flex flex-col overflow-hidden">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#f8e7ea]">
+            <img src="travessa-uva.jpg" alt="Travessa da Felicidade de Uva" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+            <span class="absolute left-3.5 top-3.5 rounded-full bg-[#fffaf7]/90 px-3 py-1 text-xs font-bold text-[#71392b] shadow-sm backdrop-blur-sm">Para compartilhar</span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <span class="serif text-xs font-bold uppercase tracking-[.18em] text-[#e85e88]">02 · Feito com carinho</span>
+              <h3 class="serif mt-1.5 text-2xl text-[#71392b]">Travessa da Felicidade de Uva</h3>
+              <p class="mt-2 text-sm leading-6 text-[#71392b]/75">Uma deliciosa camada de creme de ninho, uva e ganache de chocolate.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-[#ead8d0] pt-4">
+              <strong class="text-xl font-bold text-[#71392b]">R$ 150,00</strong>
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20encomendar%20Travessa%20da%20Felicidade%20de%20Uva%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#e85e88] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#d94d78]">
+                Encomendar ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 TRAVESSA DE MORANGO -->
+        <article class="menu-card flex flex-col overflow-hidden">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#f8e7ea]">
+            <img src="travessa-morango.jpg" alt="Travessa da Felicidade de Morango" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+            <span class="absolute left-3.5 top-3.5 rounded-full bg-[#fffaf7]/90 px-3 py-1 text-xs font-bold text-[#71392b] shadow-sm backdrop-blur-sm">3 opções de sabores</span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <span class="serif text-xs font-bold uppercase tracking-[.18em] text-[#e85e88]">03 · Feito com carinho</span>
+              <h3 class="serif mt-1.5 text-2xl text-[#71392b]">Travessa da Felicidade de Morango</h3>
+              <p class="mt-2 text-sm leading-6 text-[#71392b]/75">Três opções deliciosas: Ninho com Morango, Brigadeiro com Morango ou Brigadeiro Ninho e Morango.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-[#ead8d0] pt-4">
+              <strong class="text-xl font-bold text-[#71392b]">R$ 155,00</strong>
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20encomendar%20Travessa%20da%20Felicidade%20de%20Morango%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#e85e88] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#d94d78]">
+                Encomendar ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 TRAVESSA DE MARACUJÁ -->
+        <article class="menu-card flex flex-col overflow-hidden">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#f8e7ea]">
+            <img src="travessa-maracuja.jpg" alt="Travessa da Felicidade de Maracujá" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+            <span class="absolute left-3.5 top-3.5 rounded-full bg-[#fffaf7]/90 px-3 py-1 text-xs font-bold text-[#71392b] shadow-sm backdrop-blur-sm">Para compartilhar</span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <span class="serif text-xs font-bold uppercase tracking-[.18em] text-[#e85e88]">04 · Feito com carinho</span>
+              <h3 class="serif mt-1.5 text-2xl text-[#71392b]">Travessa da Felicidade de Maracujá</h3>
+              <p class="mt-2 text-sm leading-6 text-[#71392b]/75">Mousse de maracujá com ganache. Uma combinação deliciosa para a sua mesa.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-[#ead8d0] pt-4">
+              <strong class="text-xl font-bold text-[#71392b]">R$ 150,00</strong>
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20encomendar%20Travessa%20da%20Felicidade%20de%20Maracuj%C3%A1%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#e85e88] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#d94d78]">
+                Encomendar ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 TAÇA SUPREME -->
+        <article class="menu-card flex flex-col overflow-hidden">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#f8e7ea]">
+            <img src="taca-supreme.jpg" alt="Taça Supreme" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+            <span class="absolute left-3.5 top-3.5 rounded-full bg-[#fffaf7]/90 px-3 py-1 text-xs font-bold text-[#71392b] shadow-sm backdrop-blur-sm">3 opções de sabores</span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <span class="serif text-xs font-bold uppercase tracking-[.18em] text-[#e85e88]">05 · Feito com carinho</span>
+              <h3 class="serif mt-1.5 text-2xl text-[#71392b]">Taça Supreme</h3>
+              <p class="mt-2 text-sm leading-6 text-[#71392b]/75">Três deliciosas opções: Ninho com morango, brigadeiro com morango ou ninho com abacaxi.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-[#ead8d0] pt-4">
+              <strong class="text-xl font-bold text-[#71392b]">R$ 140,00</strong>
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20encomendar%20Ta%C3%A7a%20Supreme%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#e85e88] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#d94d78]">
+                Encomendar ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 TRAVESSA OURO BRANCO -->
+        <article class="menu-card flex flex-col overflow-hidden">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#f8e7ea]">
+            <img src="travessa-ouro-branco.jpg" alt="Travessa da Felicidade de Ouro Branco" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+            <span class="absolute left-3.5 top-3.5 rounded-full bg-[#fffaf7]/90 px-3 py-1 text-xs font-bold text-[#71392b] shadow-sm backdrop-blur-sm">Para compartilhar</span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <span class="serif text-xs font-bold uppercase tracking-[.18em] text-[#e85e88]">06 · Feito com carinho</span>
+              <h3 class="serif mt-1.5 text-2xl text-[#71392b]">Travessa da Felicidade de Ouro Branco</h3>
+              <p class="mt-2 text-sm leading-6 text-[#71392b]/75">Ninho, brigadeiro e bombons. Um pedacinho de felicidade em cada colherada.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-[#ead8d0] pt-4">
+              <strong class="text-xl font-bold text-[#71392b]">R$ 159,99</strong>
+              <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20encomendar%20Travessa%20da%20Felicidade%20de%20Ouro%20Branco%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#e85e88] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#d94d78]">
+                Encomendar ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- BOX DE FECHAMENTO NATAL -->
+      <div class="mt-10 overflow-hidden rounded-[2rem] border border-[#5a2418] bg-[#4a1c12] text-white shadow-xl">
+        <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.2fr_.8fr]">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.25em] text-[#ed9ab2]">ceia de natal</p>
+            <h3 class="serif mt-3 text-3xl font-normal leading-snug sm:text-4xl">
+              Uma mesa cheia. Um coração também.
+            </h3>
+            <p class="mt-4 text-sm leading-6 text-[#fbdde7]/90">
+              Garanta a sobremesa da sua ceia até <strong>22/12</strong>. Retirada no dia <strong>24/12, até 15h</strong>.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur-md">
+            <p class="text-xs font-bold uppercase tracking-[.2em] text-[#fbdde7]">encomendas de natal</p>
+            <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Gostaria%20de%20fazer%20uma%20encomenda%20do%20card%C3%A1pio%20de%20Natal%20do%20Pedacinho%20do%20C%C3%A9u%2C%20com%20retirada%20em%2024%2F12%20at%C3%A9%2015h." target="_blank" rel="noreferrer" class="mt-2 block text-2xl font-bold text-white transition hover:text-[#ed9ab2]">
+              (62) 99321-1956 ↗️
+            </a>
+            <div class="mt-4 border-t border-white/15 pt-3 text-xs text-[#fbdde7]/80">
+              <p>Pix: <strong>01256668109</strong></p>
+              <p>Nome: Aline Ferreira</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- RODAPÉ COMUM                               -->
+  <!-- ========================================== -->
+  <footer class="relative border-t border-[#ead8d0] bg-[#f8e7ea]">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[1fr_auto] lg:items-center lg:px-10 lg:py-20">
+      <div>
+        <div class="mb-5 flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#71392b] text-[#fffaf7]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+          </span>
+          <span class="script text-4xl text-[#71392b]">feito pela Aline</span>
+        </div>
+        <h2 class="serif max-w-xl text-4xl leading-tight text-[#71392b] sm:text-5xl">
+          Gostou de alguma coisa? <span class="text-[#df5b87]">Vamos conversar.</span>
+        </h2>
+        <p class="mt-4 max-w-lg leading-7 text-[#71392b]/65">
+          Conte para a Aline o que você imaginou. Cada pedido começa com uma conversa e termina em um pedacinho de céu.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-4 text-sm font-semibold text-[#71392b]">
+          <a href="https://instagram.com/DOCERIAPDOCEU" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 transition hover:text-[#df5b87]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg> 
+            @DOCERIAPDOCEU
+          </a>
+        </div>
+      </div>
+
+      <!-- BOX DE CONTATO E PIX -->
+      <div class="rounded-[1.4rem] border border-[#e8c8ce] bg-white/65 p-5 sm:min-w-[21rem]">
+        <p class="text-xs font-bold uppercase tracking-[.16em] text-[#71392b]/55">encomendas</p>
+        <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Vim%20pelo%20card%C3%A1pio%20do%20Pedacinho%20do%20C%C3%A9u%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noreferrer" class="mt-2 flex items-center gap-2 text-xl font-bold text-[#71392b] transition hover:text-[#df5b87]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#e85e88]"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> 
+          (62) 99321-1956
+        </a>
+        <div class="mt-4 flex items-center justify-between border-t border-[#ead8d0] pt-4 text-sm text-[#71392b]/70">
+          <span>Pix: 01256668109</span>
+          <button type="button" id="copyPixBtn" aria-label="Copiar chave Pix" class="rounded-lg p-1.5 text-[#df5b87] transition hover:bg-[#f8e7ea]" title="Copiar Chave Pix">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-[#e8c8ce] px-5 py-5 text-center text-xs text-[#71392b]/55">
+      Pedacinho do Céu · confeitaria artesanal de Aline Ferreira
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+  <a href="https://wa.me/5562993211956?text=Ol%C3%A1%2C%20Aline!%20Vim%20pelo%20card%C3%A1pio%20do%20Pedacinho%20do%20C%C3%A9u%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noreferrer" aria-label="Fazer pedido pelo WhatsApp" class="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-[#2c9a5b] px-4 py-3 text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 sm:bottom-7 sm:right-7">
+    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+    <span class="hidden sm:inline">Pedir pelo WhatsApp</span>
+  </a>
+
+  <!-- SCRIPT DE ALTERNÂNCIA DE ABAS E COPIAR PIX -->
+  <script>
+    function switchTab(tab) {
+      const views = {
+        festivo: document.getElementById('viewFestivo'),
+        caseiros: document.getElementById('viewCaseiros'),
+        natal: document.getElementById('viewNatal')
+      };
+      const btns = {
+        festivo: document.getElementById('tabBtnFestivo'),
+        caseiros: document.getElementById('tabBtnCaseiros'),
+        natal: document.getElementById('tabBtnNatal')
+      };
+
+      const activeClass = 'shrink-0 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-all bg-[#71392b] text-[#fffaf7] shadow-sm';
+      const inactiveClass = 'shrink-0 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-all text-[#71392b]/65 hover:bg-[#f8e7ea] hover:text-[#71392b]';
+
+      Object.keys(views).forEach((key) => {
+        if (key === tab) {
+          views[key].classList.remove('hidden');
+          btns[key].className = activeClass;
+        } else {
+          views[key].classList.add('hidden');
+          btns[key].className = inactiveClass;
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Copiar Chave Pix
+    const copyPixBtn = document.getElementById('copyPixBtn');
+    if (copyPixBtn) {
+      copyPixBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('01256668109').then(() => {
+          alert('Chave Pix copiada com sucesso!');
+        }).catch(err => {
+          console.error('Erro ao copiar: ', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
